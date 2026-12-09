@@ -10,7 +10,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     unzip \
     libzip-dev \
     libonig-dev \
-    && docker-php-ext-install -j$(nproc) pdo pdo_mysql zip mbstring bcmath \
+    libxml2-dev \
+    && docker-php-ext-install -j$(nproc) pdo pdo_mysql zip mbstring bcmath xml fileinfo \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
