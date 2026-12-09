@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('subject_name');
             $table->string('section');
             $table->string('day');
+            $table->string('year_level');
+            $table->string('course');
             $table->string('start_time');
             $table->string('end_time');
             $table->string('room');

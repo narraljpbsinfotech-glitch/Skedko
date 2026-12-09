@@ -34,6 +34,9 @@ Route::get('/admin/schedules.create', [ScheduleController::class, 'create'])->na
 Route::post('/admin/schedules.store', [ScheduleController::class, 'store'])->name('admin.schedule.store');
 Route::get('admin/student', [ShowstudentController::class, 'index'])->name('admin.student');
 Route::get('/admin/teacher', [ShowteacherController::class, 'index'])->name('admin.teacher');
+Route::get('/admin/schedules/{id}/edit', [ScheduleController::class, 'edit'])->name('admin.schedule.edit');
+Route::put('/admin/schedules/{id}', [ScheduleController::class, 'update'])->name('admin.schedule.update');
+Route::delete('/admin/schedules/{id}', [ScheduleController::class, 'destroy'])->name('admin.schedule.destroy');
 });
 
 ////Only for Teacher Route

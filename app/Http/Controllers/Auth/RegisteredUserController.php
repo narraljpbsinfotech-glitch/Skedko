@@ -28,22 +28,35 @@ class RegisteredUserController extends Controller
      *
      * @throws ValidationException
      */
-    public function store(Request $request): RedirectResponse
+public function store(Request $request): RedirectResponse
 {
     $validated = $request->validate([
         'name' => ['required', 'string', 'max:255'],
         'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
         'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        'role' => ['required', 'in:student,teacher'],
+        'role' => ['required', 'string'],
         'section' => ['nullable', 'string'],
         'course' => ['nullable', 'string'],
         'year_level' => ['nullable', 'string'],
-        'subject' => ['nullable', 'string'],
+        'subject' => ['nullable', 'array'],
     ]);
 
-    $user = User::create(array_merge($validated, [
-        'password' => Hash::make($request->password),
-    ]));
+    // Kunin ang mga subjects kung teacher, o gawing null kung student
+    $subjectsString = null;
+    if ($validated['role'] === 'teacher' && isset($validated['subject'])) {
+        $subjectsString = implode(', ', $validated['subject']);
+    }
+
+    $user = User::create([
+        'name' => $validated['name'],
+        'email' => $validated['email'],
+        'password' => Hash::make($validated['password']),
+        'role' => $validated['role'],
+        'section' => $validated['section'] ?? null,
+        'course' => $validated['course'] ?? null,
+        'year_level' => $validated['year_level'] ?? null,
+        'subject' => $subjectsString, // Text na ang ise-save natin dito para hindi mag-error
+    ]);
 
     event(new Registered($user));
 
@@ -53,10 +66,6 @@ class RegisteredUserController extends Controller
         return redirect()->intended('/student/dashboard');
     }
 
-    if ($user->role === 'teacher') {
-        return redirect()->intended('/teacher/dashboard');
-    }
-
-    return redirect(route('dashboard', absolute: false));
+    return redirect()->intended('/teacher/dashboard');
 }
 }

@@ -26,6 +26,10 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            'section' => ['required', 'string', 'max:255'],
+            'course' => ['required', 'string', 'max:255'],
+            'year_level' => ['required', 'string', 'max:255'],
+            'subject' =>['required', 'string', 'max:255'],
         ];
     }
 }

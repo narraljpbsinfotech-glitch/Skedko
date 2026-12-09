@@ -1,28 +1,41 @@
 @extends('admin.admin_master')
+
 @section('teacher')
-    <h2>List of Registered Teacher</h2>
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">List of Registered Teacher</h2>
+        <p class="text-sm text-slate-500 mt-0.5">Registered teachers and their assigned subjects.</p>
+    </div>
 
-    <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>subject</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse ($teachers as $teacher)
-                <tr>
-                    <td>{{ $teacher->name }}</td>
-                    <td>{{ $teacher->email }}</td>
-                    <td>{{ $teacher->subject}}</td>
-
+    <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                    <th class="py-3.5 px-4">Name</th>
+                    <th class="py-3.5 px-4">Email</th>
+                    <th class="py-3.5 px-4">Subject</th>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="5" style="text-align: center;">No Registered Teacher Found</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+                @forelse ($teachers as $teacher)
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3.5 px-4 font-medium text-slate-900 whitespace-nowrap">{{ $teacher->name }}</td>
+                        <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">{{ $teacher->email }}</td>
+                        <td class="py-3.5 px-4 text-slate-700">
+                            @if (is_array($teacher->subject))
+                                {{ implode(', ', $teacher->subject) }}
+                            @else
+                                {{ $teacher->subject }}
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="3" class="py-8 px-4 text-center text-slate-500">
+                            No Registered Teacher Found
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection

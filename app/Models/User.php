@@ -22,6 +22,12 @@ class User extends Authenticatable
         'subject',
     ];
 
+    protected $cast = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'subject' => 'array',
+    ];
+
     protected $hidden = [
         'password',
         'remember_token',
