@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y \
     unzip \
     libzip-dev \
     libonig-dev \
-<<<<<<< HEAD
+ HEAD
     && docker-php-ext-install -j$(nproc) pdo pdo_mysql zip mbstring bcmath \
 =======
     curl \
@@ -22,7 +22,7 @@ RUN apt-get update && apt-get install -y \
 
 RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y nodejs \
->>>>>>> 33ade4245bd39d3e002fc5983a55fce0341e3c2c
+ 33ade4245bd39d3e002fc5983a55fce0341e3c2c
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -33,13 +33,13 @@ COPY . .
 
 RUN if [ ! -f .env ] && [ -f .env.example ]; then cp .env.example .env; fi
 
-<<<<<<< HEAD
+ HEAD
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 =======
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 RUN npm ci && npm run build
->>>>>>> 33ade4245bd39d3e002fc5983a55fce0341e3c2c
+ 33ade4245bd39d3e002fc5983a55fce0341e3c2c
 
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
