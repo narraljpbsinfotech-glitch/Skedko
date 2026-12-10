@@ -14,9 +14,23 @@ use App\Http\Middleware\IsTeacher;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/dashboard', function () {
+    $user = auth()->user();
+
+    if ($user->role === 'admin' || (method_exists($user, 'isAdmin') && $user->isAdmin())) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    if ($user->role === 'teacher' || (method_exists($user, 'isTeacher') && $user->isTeacher())) {
+        return redirect()->route('teacher.dashboard');
+    }
+
+    if ($user->role === 'student' || (method_exists($user, 'isStudent') && $user->isStudent())) {
+        return redirect()->route('student.dashboard');
+    }
+
+    return redirect('/');
+})->middleware(['auth'])->name('dashboard');
 
 
 
