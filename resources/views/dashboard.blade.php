@@ -1,16 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-slate-900 leading-tight">
+                {{ __('Skedko Dashboard') }}
+            </h2>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
+    <div class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white border border-slate-200 overflow-hidden rounded-xl p-6">
+                <h1 class="text-lg font-bold text-slate-900">Welcome to Skedko, {{ auth()->user()->name }}</h1>
+                <p class="text-sm text-slate-600 mt-1">
+                    {{ __("You're logged in to Skedko.") }}
+                </p>
             </div>
         </div>
     </div>
