@@ -1,16 +1,28 @@
+FROM node:20-alpine AS node-builder
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+
+COPY resources ./resources
+COPY vite.config.* ./
+RUN npm run build
+
+
 FROM php:8.4-apache
 
 RUN a2enmod rewrite
 
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
-RUN sed -ri -e 's!/var/www/!/var/www/html/public/!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
 RUN docker-php-ext-install pdo pdo_mysql
 
 WORKDIR /var/www/html
 
 COPY . .
+COPY --from=node-builder /app/public/build ./public/build
 
 RUN mkdir -p /var/www/html/storage/framework/sessions \
     /var/www/html/storage/framework/views \
