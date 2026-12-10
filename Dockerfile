@@ -4,8 +4,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 
-COPY resources ./resources
-COPY vite.config.* ./
+COPY resources/css ./resources/css
+COPY resources/js ./resources/js
+COPY resources/views ./resources/views
+COPY tailwind.config.* postcss.config.* vite.config.* ./
 RUN npm run build
 
 
